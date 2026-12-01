@@ -227,3 +227,9 @@ document.querySelectorAll('#atalhos button').forEach(function(b){ b.onclick=func
   new IntersectionObserver(function(e){ visHero=e[0].isIntersecting; upd(); }).observe(document.querySelector('.hero'));
   $('barraBtn').onclick=function(){ $('inscricao').scrollIntoView({behavior:'smooth'}); };
 })();
+
+(function(){
+  var box=$('boxQr'); if(!box) return;
+  if(window.matchMedia && matchMedia('(min-width:700px)').matches) box.open=true;
+  $('verQr').onclick=function(){ box.open=true; box.scrollIntoView({behavior:'smooth',block:'center'}); };
+})();

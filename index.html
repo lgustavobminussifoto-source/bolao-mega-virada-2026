@@ -9,8 +9,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Bolão entre amigos da Mega da Virada 2026">
 <meta name="theme-color" content="#0a2a20">
-<script src="qr.js?v=6" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="qr.js?v=7" defer></script>
+<script src="app.js?v=7" defer></script>
 <style>
   @font-face{font-family:Fraunces;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2')}
   @font-face{font-family:Fraunces;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/fraunces-latin-800-normal.woff2) format('woff2')}
@@ -301,6 +301,7 @@
           <div style="font-size:13px;color:var(--cinza)">Valor do Pix</div>
           <div class="valor" id="valorPix">R$ 25,00</div>
           <button type="button" class="btn btn-verde" id="copiarCola">📋 Copiar Pix Copia e Cola</button>
+          <button type="button" class="btn btn-ghost" id="verQr" style="width:100%;margin-top:8px">📷 Mostrar QR Code</button>
           <ol class="passos-pix">
             <li>Toque no botão acima (o código já vai com o valor certo)</li>
             <li>Abra o app do seu banco › <b>Pix › Pix Copia e Cola</b></li>
@@ -308,7 +309,8 @@
             <li>Volte aqui e envie o comprovante (seus dados ficam salvos)</li>
           </ol>
         </div>
-        <details class="qr"><summary>Pagar por outro aparelho (QR Code ou chave)</summary>
+        <details class="qr" id="boxQr"><summary>📷 Pagar com QR Code (ou chave Pix)</summary>
+          <p style="font-size:13.5px;color:var(--cinza);margin:10px 0 0;text-align:center">Aponte a câmera do app do banco. O valor já vem preenchido.</p>
           <div id="qr" aria-label="QR Code Pix"></div>
           <div style="font-size:13px;color:var(--cinza);margin:10px 0 4px">Chave Pix (celular)</div>
           <div class="chave" id="chaveTxt">—</div>
