@@ -256,8 +256,11 @@ function mostrarFilhos(){
   if(!escolhido){ cx.hidden = true; return; }
   const meu = marcados.find(m => m.responsavel_id === escolhido.id);
   let html = "<h3>Quem vem com você</h3>";
-  for(const f of escolhido.criancas)
-    html += '<div class="filho">'+esc(f.apelido || f.nome)+" <span>"+esc(f.idade)+" anos</span></div>";
+  for(const f of escolhido.criancas){
+    const id = String(f.idade == null ? "" : f.idade).trim();
+    const idade = (id === "" || id === "0") ? "" : esc(id) + " anos";
+    html += '<div class="filho">'+esc(f.apelido || f.nome)+" <span>"+idade+"</span></div>";
+  }
   if(escolhido.qtd_criancas > 1)
     html += '<p class="aviso">Você leva 2 crianças — ocupa 2 vagas no horário.</p>';
   if(meu)
