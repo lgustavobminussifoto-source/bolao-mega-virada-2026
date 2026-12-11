@@ -299,8 +299,8 @@ $("#confirmar").addEventListener("click", async () => {
     }
     meuId = escolhido.id;
     $("#horaOk").textContent = horario.slice(0,2).replace(/^0/,"") + "h";
-    $("#quemOk").textContent = escolhido.criancas.map(f => f.apelido || f.nome).join(" e ") +
-      (escolhido.qtd_criancas > 1 ? " têm" : " tem") + " um encontro marcado.";
+    $("#quemOk").textContent = "Horário garantido para " +
+      escolhido.criancas.map(f => f.apelido || f.nome).join(" e ") + ".";
     $("#form").hidden = true; $("#erro").hidden = true; $("#sucesso").hidden = false;
     window.scrollTo({top:0});
     await carregar(false);
