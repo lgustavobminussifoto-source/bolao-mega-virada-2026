@@ -120,6 +120,7 @@
     </div>
 
     <button id="confirmar" class="confirmar" disabled>Confirmar horário</button>
+    <p class="rodape" id="dica">Escolha seu nome no passo 1 para continuar.</p>
     <p class="rodape">Sem cadastro. Leva menos de um minuto.</p>
   </section>
 
@@ -208,14 +209,19 @@ function ocupadas(h){
 }
 const limite = h => h==="09:00" ? conf.limite_09 : h==="10:00" ? conf.limite_10 : conf.limite_11;
 
-function desenharSlots(){
-  const caixa = $("#slots"); caixa.innerHTML = "";
+function restamPara(valor){
   const meu = escolhido ? marcados.find(m => m.responsavel_id === escolhido.id) : null;
   const preciso = escolhido ? escolhido.qtd_criancas : 1;
+  let usado = ocupadas(valor);
+  if(meu && meu.horario === valor) usado -= preciso;
+  return Math.max(0, limite(valor) - usado);
+}
+
+function desenharSlots(){
+  const caixa = $("#slots"); caixa.innerHTML = "";
+  const preciso = escolhido ? escolhido.qtd_criancas : 1;
   for(const [valor, rotulo] of HORARIOS){
-    let usado = ocupadas(valor);
-    if(meu && meu.horario === valor) usado -= preciso;
-    const lim = limite(valor), restam = Math.max(0, lim - usado);
+    const lim = limite(valor), restam = restamPara(valor), usado = lim - restam;
     const cabe = restam >= preciso;
     const b = document.createElement("button");
     b.type = "button";
@@ -233,7 +239,16 @@ function desenharSlots(){
 }
 
 function atualizarBotao(){
-  $("#confirmar").disabled = !(escolhido && horario);
+  const pronto = !!(escolhido && horario);
+  $("#confirmar").disabled = !pronto;
+  const dica = $("#dica");
+  if(pronto){ dica.hidden = true; }
+  else {
+    dica.hidden = false;
+    dica.textContent = !escolhido
+      ? "Escolha seu nome no passo 1 para continuar."
+      : "Agora toque em um horário no passo 2.";
+  }
 }
 
 function mostrarFilhos(){
@@ -254,7 +269,9 @@ $("#busca").addEventListener("input", preencherLista);
 $("#pessoa").addEventListener("change", e => {
   escolhido = pessoas.find(x => x.id === e.target.value) || null;
   const meu = escolhido ? marcados.find(m => m.responsavel_id === escolhido.id) : null;
-  horario = meu ? meu.horario : null;
+  if(meu) horario = meu.horario;
+  const preciso = escolhido ? escolhido.qtd_criancas : 1;
+  if(horario && restamPara(horario) < preciso) horario = null;
   mostrarFilhos(); desenharSlots(); atualizarBotao();
 });
 
