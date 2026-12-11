@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campanha de Final de Ano — Unimed Vale do São Francisco</title>
+<meta name="description" content="Escolha o horário da gravação de sábado, 12/12.">
+<style>
+  :root{
+    --preto:#0F0F0F;
+    --branco:#FFFFFF;
+    --fundo:#F4F4F4;
+    --borda:#D8D8D8;
+    --cinza:#B5B5B5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--fundo);color:var(--preto);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.5;
+  }
+  .topo{background:var(--preto);color:var(--branco);padding:18px 20px}
+  .topo b{font-weight:600;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .wrap{max-width:620px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+  .data{display:inline-block;border:1px solid var(--borda);background:var(--branco);
+    padding:7px 14px;border-radius:999px;font-size:15px;font-weight:600;margin-bottom:14px}
+  .intro{color:#444;margin:0 0 26px}
+  .card{background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:22px;margin-bottom:18px}
+  .passo{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+  .num{font-size:12px;font-weight:700;color:var(--cinza);letter-spacing:.1em}
+  h2{font-size:19px;margin:0;font-weight:700}
+  .sub{font-size:14px;color:var(--cinza);margin:2px 0 0}
+  select,input,button{font-family:inherit;font-size:16px}
+  .campo{width:100%;padding:14px;border:1px solid var(--borda);border-radius:10px;
+    background:var(--branco);color:var(--preto);appearance:none}
+  .campo:focus{outline:2px solid var(--preto);outline-offset:-2px}
+  #busca{margin-bottom:8px}
+  .filhos{margin-top:14px;border:1px solid var(--borda);border-left:4px solid var(--preto);
+    border-radius:10px;padding:14px;background:var(--fundo)}
+  .filhos h3{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+  .filho{display:flex;justify-content:space-between;padding:3px 0;font-weight:600}
+  .filho span{font-weight:400;color:#555}
+  .aviso{margin-top:10px;font-size:14px;font-weight:600}
+  .slots{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+  @media (max-width:520px){.slots{grid-template-columns:1fr}}
+  .slot{border:1px solid var(--borda);background:var(--branco);border-radius:12px;padding:16px;
+    text-align:left;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+  .slot:hover:not(:disabled){border-color:var(--preto)}
+  .slot b{display:block;font-size:26px;font-weight:700;margin-bottom:4px}
+  .slot small{display:block;font-size:13px;color:#555;min-height:32px}
+  .slot.sel{border-color:var(--preto);box-shadow:inset 0 0 0 1px var(--preto)}
+  .slot:disabled{cursor:not-allowed;color:var(--cinza);border-color:var(--borda);background:var(--fundo)}
+  .slot:disabled small,.slot:disabled b{color:var(--cinza)}
+  .barra{height:4px;background:var(--borda);border-radius:999px;margin-top:10px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--preto)}
+  .slot:disabled .barra i{background:var(--cinza)}
+  .confirmar{width:100%;margin-top:4px;padding:17px;border:0;border-radius:12px;
+    background:var(--preto);color:var(--branco);font-weight:700;font-size:17px;cursor:pointer}
+  .confirmar:disabled{background:var(--borda);color:var(--branco);cursor:not-allowed}
+  .rodape{text-align:center;font-size:13px;color:var(--cinza);margin-top:8px}
+  .ok{text-align:center;padding:34px 22px}
+  .ok .marca{width:66px;height:66px;border-radius:999px;background:var(--preto);color:var(--branco);
+    display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px}
+  .ok .hora{font-size:46px;font-weight:700;margin:6px 0}
+  .ok p{margin:6px 0;color:#444}
+  .trocar{margin-top:18px;background:none;border:1px solid var(--borda);color:var(--preto);
+    padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:600}
+  .erro{background:var(--preto);color:var(--branco);padding:13px 16px;border-radius:10px;margin-bottom:16px;font-size:15px}
+  .nota{border:1px solid var(--borda);background:var(--branco);border-radius:12px;padding:16px;
+    font-size:14px;color:#555;margin-top:22px}
+  .nota b{color:var(--preto)}
+  .carregando{text-align:center;color:var(--cinza);padding:40px 0}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="topo"><b>Denk Filmes</b></header>
+<main class="wrap">
+  <h1>Campanha de Final de Ano<br>Unimed Vale do São Francisco</h1>
+  <div class="data">Sábado, 12/12 &nbsp;·&nbsp; a partir das 9h</div>
+  <p class="intro">Escolha o horário em que você pode levar sua criança para a gravação. As vagas são limitadas por horário.</p>
+
+  <div id="erro" class="erro" hidden></div>
+  <div id="carregando" class="carregando">Carregando…</div>
+
+  <section id="fechado" class="card" hidden>
+    <h2>Inscrições encerradas</h2>
+    <p class="sub">Fale com a produção para ajustar seu horário.</p>
+  </section>
+
+  <section id="form" hidden>
+    <div class="card">
+      <div class="passo"><span class="num">01</span>
+        <div><h2>Quem é você?</h2><p class="sub">Encontre seu nome na lista de responsáveis.</p></div>
+      </div>
+      <input id="busca" class="campo" type="search" placeholder="Digite seu nome para filtrar" autocomplete="off">
+      <select id="pessoa" class="campo"><option value="">Selecione seu nome</option></select>
+      <div id="filhos" class="filhos" hidden></div>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="num">02</span>
+        <div><h2>Qual horário você pode?</h2><p class="sub">Escolha a melhor opção para sua família.</p></div>
+      </div>
+      <div class="slots" id="slots"></div>
+      <p class="rodape" style="margin:14px 0 0">Vagas atualizadas automaticamente</p>
+    </div>
+
+    <button id="confirmar" class="confirmar" disabled>Confirmar horário</button>
+    <p class="rodape">Sem cadastro. Leva menos de um minuto.</p>
+  </section>
+
+  <section id="sucesso" class="card ok" hidden>
+    <div class="marca">✓</div>
+    <p class="sub" style="letter-spacing:.12em">TUDO CERTO</p>
+    <h2 style="font-size:22px">Horário confirmado!</h2>
+    <div class="hora" id="horaOk">9h</div>
+    <p id="quemOk"></p>
+    <p><b>Chegue 10 minutos antes.</b></p>
+    <button class="trocar" id="trocar">Trocar meu horário</button>
+  </section>
+
+  <div class="nota">
+    <b>Importante:</b> cada criança ocupa uma vaga. Quem leva duas crianças ocupa duas vagas no mesmo horário, para a família não se separar.
+  </div>
+</main>
+
+<script>
+const URL_BASE = "https://c--0edbfe02-fc3d-4667-b3dc-ccfa76191aaa-prod.lovable.cloud";
+const CHAVE = "sb_publishable_tfffS3DAKGb4a0VvoGtCjg_uzMpho4W";
+const HORARIOS = [["09:00","9h"],["10:00","10h"],["11:00","11h"]];
+
+const H = {apikey:CHAVE, Authorization:"Bearer "+CHAVE, "Content-Type":"application/json"};
+let pessoas = [], marcados = [], conf = null, escolhido = null, horario = null, meuId = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function pegar(rota){
+  const r = await fetch(URL_BASE+"/rest/v1/"+rota, {headers:H});
+  if(!r.ok) throw new Error("Falha ao ler dados ("+r.status+")");
+  return r.json();
+}
+
+async function carregar(primeira){
+  try{
+    const [p, a, c] = await Promise.all([
+      pegar("responsaveis?select=id,nome,tipo,criancas,qtd_criancas&order=nome.asc"),
+      pegar("agendamentos?select=responsavel_id,horario"),
+      pegar("config?select=*&limit=1")
+    ]);
+    pessoas = p; marcados = a; conf = c[0] || {limite_09:10,limite_10:10,limite_11:10,inscricoes_abertas:true};
+    $("#erro").hidden = true;
+    if(primeira){
+      $("#carregando").hidden = true;
+      if(!conf.inscricoes_abertas){ $("#fechado").hidden = false; return; }
+      $("#form").hidden = false;
+      preencherLista();
+    }
+    if(conf.inscricoes_abertas) desenharSlots();
+  }catch(e){
+    $("#carregando").hidden = true;
+    $("#erro").hidden = false;
+    $("#erro").textContent = "Não consegui carregar as vagas agora. Verifique sua conexão e recarregue a página.";
+  }
+}
+
+function preencherLista(){
+  const sel = $("#pessoa"), termo = $("#busca").value.trim().toLowerCase();
+  const atual = sel.value;
+  sel.innerHTML = '<option value="">Selecione seu nome</option>';
+  for(const [chave, rotulo] of [["cooperado","Cooperados"],["colaborador","Colaboradores"]]){
+    const lista = pessoas.filter(x => x.tipo===chave && (!termo || x.nome.toLowerCase().includes(termo)));
+    if(!lista.length) continue;
+    const g = document.createElement("optgroup"); g.label = rotulo;
+    for(const x of lista){
+      const o = document.createElement("option");
+      o.value = x.id; o.textContent = x.nome;
+      g.appendChild(o);
+    }
+    sel.appendChild(g);
+  }
+  if(atual && sel.querySelector('option[value="'+atual+'"]')) sel.value = atual;
+}
+
+function ocupadas(h){
+  let n = 0;
+  for(const m of marcados){
+    if(m.horario !== h) continue;
+    const p = pessoas.find(x => x.id === m.responsavel_id);
+    n += p ? p.qtd_criancas : 1;
+  }
+  return n;
+}
+const limite = h => h==="09:00" ? conf.limite_09 : h==="10:00" ? conf.limite_10 : conf.limite_11;
+
+function desenharSlots(){
+  const caixa = $("#slots"); caixa.innerHTML = "";
+  const meu = escolhido ? marcados.find(m => m.responsavel_id === escolhido.id) : null;
+  const preciso = escolhido ? escolhido.qtd_criancas : 1;
+  for(const [valor, rotulo] of HORARIOS){
+    let usado = ocupadas(valor);
+    if(meu && meu.horario === valor) usado -= preciso;
+    const lim = limite(valor), restam = Math.max(0, lim - usado);
+    const cabe = restam >= preciso;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot" + (horario===valor ? " sel" : "");
+    b.disabled = !cabe;
+    let texto;
+    if(restam === 0) texto = "Lotado";
+    else if(!cabe) texto = "Resta "+restam+" vaga — não cabem suas "+preciso+" crianças";
+    else texto = restam === 1 ? "1 vaga restante" : restam+" vagas restantes";
+    b.innerHTML = "<b>"+rotulo+"</b><small>"+esc(texto)+"</small>"+
+      '<span class="barra"><i style="width:'+Math.min(100,Math.round(usado/lim*100))+'%"></i></span>';
+    b.onclick = () => { horario = valor; desenharSlots(); atualizarBotao(); };
+    caixa.appendChild(b);
+  }
+}
+
+function atualizarBotao(){
+  $("#confirmar").disabled = !(escolhido && horario);
+}
+
+function mostrarFilhos(){
+  const cx = $("#filhos");
+  if(!escolhido){ cx.hidden = true; return; }
+  const meu = marcados.find(m => m.responsavel_id === escolhido.id);
+  let html = "<h3>Quem vem com você</h3>";
+  for(const f of escolhido.criancas)
+    html += '<div class="filho">'+esc(f.apelido || f.nome)+" <span>"+esc(f.idade)+" anos</span></div>";
+  if(escolhido.qtd_criancas > 1)
+    html += '<p class="aviso">Você leva 2 crianças — ocupa 2 vagas no horário.</p>';
+  if(meu)
+    html += '<p class="aviso">Você já escolheu o horário das '+esc(meu.horario.slice(0,2).replace(/^0/,""))+'h. Escolha outro para trocar.</p>';
+  cx.innerHTML = html; cx.hidden = false;
+}
+
+$("#busca").addEventListener("input", preencherLista);
+$("#pessoa").addEventListener("change", e => {
+  escolhido = pessoas.find(x => x.id === e.target.value) || null;
+  const meu = escolhido ? marcados.find(m => m.responsavel_id === escolhido.id) : null;
+  horario = meu ? meu.horario : null;
+  mostrarFilhos(); desenharSlots(); atualizarBotao();
+});
+
+$("#confirmar").addEventListener("click", async () => {
+  const b = $("#confirmar"); b.disabled = true; b.textContent = "Confirmando…";
+  try{
+    const r = await fetch(URL_BASE+"/rest/v1/rpc/agendar", {
+      method:"POST", headers:H,
+      body: JSON.stringify({p_responsavel_id: escolhido.id, p_horario: horario})
+    });
+    if(!r.ok){
+      const t = await r.text();
+      if(t.includes("LOTADO")){
+        $("#erro").hidden = false;
+        $("#erro").textContent = "Esse horário lotou enquanto você escolhia. Veja as vagas atualizadas e escolha outro.";
+        await carregar(false); mostrarFilhos(); desenharSlots();
+        b.textContent = "Confirmar horário"; atualizarBotao();
+        window.scrollTo({top:0, behavior:"smooth"});
+        return;
+      }
+      throw new Error(t);
+    }
+    meuId = escolhido.id;
+    $("#horaOk").textContent = horario.slice(0,2).replace(/^0/,"") + "h";
+    $("#quemOk").textContent = escolhido.criancas.map(f => f.apelido || f.nome).join(" e ") +
+      (escolhido.qtd_criancas > 1 ? " têm" : " tem") + " um encontro marcado.";
+    $("#form").hidden = true; $("#erro").hidden = true; $("#sucesso").hidden = false;
+    window.scrollTo({top:0});
+    await carregar(false);
+  }catch(e){
+    $("#erro").hidden = false;
+    $("#erro").textContent = "Não consegui confirmar agora. Tente de novo em instantes.";
+    b.textContent = "Confirmar horário"; b.disabled = false;
+  }
+});
+
+$("#trocar").addEventListener("click", () => {
+  $("#sucesso").hidden = true; $("#form").hidden = false;
+  $("#confirmar").textContent = "Confirmar horário";
+  mostrarFilhos(); desenharSlots(); atualizarBotao();
+});
+
+carregar(true);
+setInterval(() => { if(conf && conf.inscricoes_abertas && $("#sucesso").hidden) carregar(false); }, 10000);
+</script>
+</body>
+</html>
