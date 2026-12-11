@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campanha de Final de Ano — Unimed Vale do São Francisco</title>
 <meta name="description" content="Escolha o horário da gravação de sábado, 12/12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --preto:#0F0F0F;
@@ -16,11 +19,14 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{
     margin:0;background:var(--fundo);color:var(--preto);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size:17px;line-height:1.5;
   }
-  .topo{background:var(--preto);color:var(--branco);padding:18px 20px}
-  .topo b{font-weight:600;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .topo{background:var(--preto);color:var(--branco);padding:26px 20px 22px}
+  .topo .marca{max-width:620px;margin:0 auto}
+  .topo img{display:block;height:34px;width:auto}
+  .topo .risco{width:46px;height:2px;background:var(--branco);margin:14px 0 10px}
+  .topo span{display:block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
   .wrap{max-width:620px;margin:0 auto;padding:28px 18px 60px}
   h1{font-size:28px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
   .data{display:inline-block;border:1px solid var(--borda);background:var(--branco);
@@ -75,7 +81,13 @@
 </style>
 </head>
 <body>
-<header class="topo"><b>Denk Filmes</b></header>
+<header class="topo">
+  <div class="marca">
+    <img src="denk.png" alt="Denk Filmes">
+    <div class="risco"></div>
+    <span>Agendamento da gravação</span>
+  </div>
+</header>
 <main class="wrap">
   <h1>Campanha de Final de Ano<br>Unimed Vale do São Francisco</h1>
   <div class="data">Sábado, 12/12 &nbsp;·&nbsp; a partir das 9h</div>
@@ -124,6 +136,7 @@
   <div class="nota">
     <b>Importante:</b> cada criança ocupa uma vaga. Quem leva duas crianças ocupa duas vagas no mesmo horário, para a família não se separar.
   </div>
+  <p class="rodape" style="margin-top:26px">Produção: Denk Filmes</p>
 </main>
 
 <script>
