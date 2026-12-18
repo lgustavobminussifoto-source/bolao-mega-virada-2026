@@ -195,25 +195,59 @@
     #qr{max-width:220px;margin:0 auto}
     .kpi b{font-size:20px}
   }
+
+  /* ===== Mobile compacto ===== */
+  .hero h1 em{display:block;font-size:.62em;margin-top:6px;letter-spacing:0}
+  .hero .confia{font-size:14px;margin:12px 0 18px}
+  .btn-hero{max-width:none}
+  .contagem div{flex:1;min-width:0}
+  @media (max-width:560px){
+    .hero{padding:22px 0 26px}
+    .selo{font-size:12px;padding:5px 12px}
+    .hero h1{font-size:34px;margin:12px 0 12px}
+    .premio{padding:13px 16px;margin:0 0 14px}
+    .premio b{font-size:36px}
+    .premio span{font-size:12.5px}
+    .btn-hero{padding:16px}
+    .kpis{gap:8px;margin-bottom:16px}
+    .kpi{padding:9px 10px;text-align:center}
+    .kpi b{font-size:19px}
+    .kpi span{font-size:11.5px}
+    .contagem{margin-bottom:0;gap:6px;flex-wrap:nowrap}
+    .contagem div{padding:6px 4px}
+    .contagem b{font-size:19px}
+    section{padding:30px 0 2px}
+    section h2{font-size:24px;margin-bottom:12px}
+    .card{padding:14px 15px}
+    .card h3{font-size:16px}
+    .card p,.passos3 span{font-size:14px}
+    .cards,.grid2{gap:10px}
+    .passos3 li{padding:12px 14px}
+    .regra{gap:12px}
+    .regra .ic{flex-basis:34px;height:34px;font-size:17px}
+    .form-box{padding:18px 14px}
+    .wrap{padding:0 16px}
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <span class="selo">🍀 Bolão do Gustavo · Bolão Oficial Caixa</span>
-    <h1>Mega da Virada <em>2026</em></h1>
-    <div class="premio"><small>Prêmio estimado pela Caixa</small><b>+ de R$ 1 bilhão</b><span>Sorteio em 1º de janeiro de 2027, às 11h · o prêmio não acumula</span></div>
-    <p class="sub">Organizado por mim, Gustavo: você paga o Pix direto para mim e recebe o recibo da Caixa no seu nome. Cota de <b class="js-valor">R$ 25,00</b>, sem taxa. Todo o valor vira aposta oficial na lotérica.</p>
+    <span class="selo">🍀 Bolão Oficial Caixa · entre amigos e família</span>
+    <h1>Bolão do Gustavo<em>Mega da Virada 2026</em></h1>
+    <div class="premio"><small>Prêmio estimado pela Caixa</small><b>+ de R$ 1 bilhão</b><span>Sorteio em 1º/01/2027, às 11h · não acumula</span></div>
+    <button type="button" class="btn btn-ouro btn-hero" id="ctaTopo">Garantir minha cota →</button>
+    <p class="confia">Cota de <b class="js-valor">R$ 25,00</b>, sem taxa. Organizado por mim, Gustavo: o Pix vai direto para mim e o recibo da Caixa sai no seu nome.</p>
 
     <div class="kpis">
       <div class="kpi"><b class="js-valor">R$ 25</b><span>por cota</span></div>
-      <div class="kpi"><b id="kpiCotas">—</b><span>cotas confirmadas</span></div>
-      <div class="kpi"><b id="kpiVagas">—</b><span>cotas ainda livres</span></div>
+      <div class="kpi"><b id="kpiCotas">—</b><span>confirmadas</span></div>
+      <div class="kpi"><b id="kpiVagas">—</b><span>livres</span></div>
     </div>
 
     <div id="contagemBox">
-      <div class="rotulo" style="color:#d9b45a">Adesões encerram em 20/12 às 20h00</div>
+      <div class="rotulo" style="color:#d9b45a">Adesões até 20/12 às 20h</div>
       <div class="contagem" id="contagem">
         <div><b id="cd-d">--</b><small>dias</small></div>
         <div><b id="cd-h">--</b><small>horas</small></div>
@@ -221,8 +255,6 @@
         <div><b id="cd-s">--</b><small>seg</small></div>
       </div>
     </div>
-    <button type="button" class="btn btn-ouro btn-hero" id="ctaTopo">Garantir minha cota →</button>
-    <p class="confia">Inscrição em 2 minutos. Os jogos são registrados na lotérica em 21/12.</p>
   </div>
 </header>
 
