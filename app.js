@@ -197,7 +197,7 @@ $('form').addEventListener('submit',function(ev){
     $('form').classList.add('hide'); $('sucesso').classList.remove('hide');
     $('protocoloTxt').textContent=r.protocolo;
     $('resumoTxt').innerHTML='<b>'+r.cotas+' cota'+(r.cotas>1?'s':'')+'</b> · '+brl(r.valor);
-    var msg='Oi! Fiz minha inscrição no Bolão do Gustavo (Mega da Virada 2026) 🍀\nProtocolo: '+r.protocolo+'\nNome: '+$('nome').value.trim()+'\nCotas: '+r.cotas+' ('+brl(r.valor)+')';
+    var msg='Oi! Fiz minha inscrição no Bolão da Mega da Virada 2026 🍀\nProtocolo: '+r.protocolo+'\nNome: '+$('nome').value.trim()+'\nCotas: '+r.cotas+' ('+brl(r.valor)+')';
     $('zapOrg').href='https://wa.me/'+CFG.organizadorWhatsapp+'?text='+encodeURIComponent(msg);
     $('sucesso').scrollIntoView({behavior:'smooth',block:'start'});
   }).catch(function(e){
